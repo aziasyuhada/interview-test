@@ -1,0 +1,16 @@
+{
+  "name": "electron-dashboard",
+  "version": "1.0.0",
+  "description": "AEM Enersol Electron interview app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "pouchdb": "^9.0.0"
+  }
+}

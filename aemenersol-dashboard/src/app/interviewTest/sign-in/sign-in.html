@@ -1,0 +1,27 @@
+<div class="sign-in-page">
+  <div class="sign-in-card">
+    <div class="sign-in-header">Sign in to your dashboard</div>
+
+    <form class="sign-in-form" (ngSubmit)="onSubmit()" #signInForm="ngForm">
+      <input
+        type="text"
+        name="username"
+        placeholder="Username"
+        [(ngModel)]="username"
+        required
+      />
+
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        [(ngModel)]="password"
+        required
+      />
+
+      <button type="submit" [disabled]="signInForm.invalid || submitting">SIGN IN</button>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </form>
+  </div>
+</div>

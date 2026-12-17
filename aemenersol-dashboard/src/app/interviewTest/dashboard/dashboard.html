@@ -1,0 +1,75 @@
+<div class="dashboard-page">
+  <header class="topbar">
+    <span class="brand">Dashboard</span>
+    <button type="button" class="sign-out" (click)="signOut()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M9 6H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path d="M16 16l4-4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M10 12h10" fill="none" stroke="currentColor" stroke-width="1.8" />
+      </svg>
+      Sign Out
+    </button>
+  </header>
+
+  <main class="content">
+    <h2>Overview</h2>
+    <p class="status" *ngIf="loading">Loading dashboard...</p>
+    <p class="status error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <section class="cards">
+      <article class="card">
+        <div class="card-title">Card Title</div>
+        <div class="chart-frame donut-frame">
+          <div
+            class="donut"
+            role="img"
+            [attr.aria-label]="donutLabel"
+            [style.background]="donutBackground"
+          ></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-title">Card Title</div>
+        <div class="chart-frame bar-frame" role="img" [attr.aria-label]="barLabel">
+          <div
+            class="bar-col"
+            *ngFor="let bar of bars; let i = index"
+            [title]="bar.label + ': ' + bar.value"
+          >
+            <div class="bar" [style.height.%]="bar.height"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <h2>User List</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>User Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.index }}</td>
+            <td>{{ user.firstName }}</td>
+            <td>{{ user.lastName }}</td>
+            <td>{{ user.userName }}</td>
+          </tr>
+          <tr *ngIf="!loading && !errorMessage && users.length === 0">
+            <td colspan="4">No users to show.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
